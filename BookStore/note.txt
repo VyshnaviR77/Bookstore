@@ -1,0 +1,415 @@
+    REACT
+---------------------------------
+- basic concepts
+    - Js library to create ui in modern web application.
+    - reat app is a collection of different libraries
+    - component : a part of user interface
+    
+        -   -two types of compound---
+                 *functional component                                      *  class-based components  
+                ---------------------------                              ----------------------------------------   
+                 - js functions to accepts props and                    - is class extended from react component.it render functions
+                    return jsx element                                      return jsx elements
+                 - it execute from top to bottom,                       -component alive depending on different life cycle.
+                    it return jsx, then in cannot be 
+                    alive.
+                 - stateless component                                   -statefull component
+                 - lifecycle methods are not avaliable                  - can use life cycle method in component
+            
+        - Genaral rule for creating component
+            - create a js/jsx file and file name starts with capital letter.    
+    - react app is collection of 'components'
+    - component are arranged in a tree like structure
+    - there will be a root component in react app which is commonly known as 'App'  
+    - react use to create a single page web application
+    
+    - Declarative approach : to describe what you want ,not how to do it 
+    - Virtual Dom(vDOM): a lightweight , in-memory copy of actual DOM that libraries like react use to performance
+        -step-by-step process
+            - initial render
+                    -your ui is converted into a Virtual DOM tree
+                    - this tree is then used to render the actual DOM for the first time
+            - State/Props change
+                    - when something is chnages create a new virtual DOM tree
+            - Diffing
+                    - the new virtual DOM is compared with the previous one
+                    - this process is called Diffing
+                    -it defines the exact node that changed
+            - Reconciliation
+                    - only the changed parts are updated in the real DOM instead of re-rendering whole page
+                    - this makes updates fast and efficient
+
+- JSX(Javascript XML): is a syntax extenation for javascripts used in react.
+                        it allows you to write js code inside html-like code 
+    - Rules for using JSX
+         -every jsx elements must be inside a single parent tag(either container tag or react fragment(<> </>)) 
+            - react fragment don't create a node in DOM .there are only a logical wrapper in jsx,not a physical element in the render output
+            - every tag must have a closing tag, ex: <h1></h1>,<br/>
+            - attribute class is 'className' in jsx
+            - jsx using camel case
+            - instead of attribute 'for' use 'htmlFor' in react
+            - to provide in js expression in jsx ,use {js expression}
+
+- creating react application using vite
+    - vite: front-end building tool     
+         install vite using: npm i -g create-vite   
+         - command to create react app: npm create vite@latest 
+         - to run project: npm run dev
+- react files and folder structure 
+              -vite.config.js-vite configuration files
+               -readme.md-docuementation about your project
+               -package.json-npm configuration file
+               -package-lock.json-contain version history of all packages installed in your project
+               -.gitignore file-conains files/folder name which is ignored while adding to gitignore 
+               -index.html- entry page to react app
+               -node modiles- folder used to hold copies of dependent iibraries of react project(install using the command npm install)
+               -public folder-react project can access data stored in public folder as globally
+               -src folder: define your react app here
+                     -assets folder:used to store media files
+                     -Mani.jsx-create a React DOM with parant node as div with id
+                      as 'root', and render parent component (app) inside the node
+              -run react app: npm run dev  
+
+
+  - create the file  name starts with in capital letter / when create the file in small letter don't reaname the file delete the file   
+  - rfce :react component get automatically
+  - To provide the js code in jsx should provide in {}
+
+- Databinding: The process of sharing data from one  component to another
+    - the react support one-way data binding (data transfer from parent to child)
+    
+    -   props object : property of a component, using props a component can get the shared data from it's parent;props will be get as an 'argument'  of functional component.
+            -- props= get the data as props.datafromParent-key
+
+ -styling react compound using class
+    - using inline css 
+    - using external css
+    - using css module file
+
+-React  Event binding
+    -Binding a function without argument evnet ={function_name}
+    -Binding a function with argument Event={()=>function_name(args)}
+    -Binding a function with argument as event  
+        event={(e)=>function_name(e)}
+
+----------------------------------------------------------------------------
+    Class component
+---------------------------------------------------------------------------- 
+-rcc:class compoments   
+-State: is a object used to store data/information regarding a component,whenver state changes component re-render .
+        -state value upadated using in bulit function- setState
+
+--Life cycle Methods----
+--------------------------------------
+    -mounted- (creating a component) putting jsx into Dom 
+            - constructor()
+            - getDerivedStateFromProps()
+            - render()
+            - compomentDidMount()
+    -updating:(updating the component)
+            - getDerivedStateFromProps()
+            - shouldComponetUpdate()
+            - render()
+            - getSnapshotBeforeUpdate()
+            - compomentDidMount()
+    -unmounting: removing component from Dom
+            - compomentDidUpdate() 
+
+-React Hooks: is predefined function used to provide react component features to functional component
+    - Hooks are functions with function_name starts with 'Use' keyword
+    - to use a hook in functional component we must call the hook 
+    - Rules fro calling hooks in functional component
+        - import hook in component from react
+        - hook can called at the top-level of component
+        - hook cannot  be conditional
+    - 2 types of hooks
+        - pre-defined hooks:
+            - usestate(): to help functional components to create state
+                syntax:
+                    const [state,state updating function]=usestate(initial value)
+
+            - useEffect(function,dependency): used to provide side effects to your component  
+                    -function: used to define side effects to component
+                    -dependency: based on dependency,useEffect will get called
+                        - dependency options
+                            - no array -> run after every render 
+                            - Empty array([])=> run only once(after mount)
+                            - array with dependencies([a,b])-> run after mount + when ever a or b changes
+
+            - useRef():
+            - custom hook :  not problem
+            inside hook another cannot  be called ,in a predefinedhook another predefined hook cannot be called
+            in 
+
+  -set uo path/router/url to a component
+    -install react-router-dom  library: npm i react-router-dom
+    -set up path for component using react-router dom
+        1.entire react application must be render inside the 'BrowserRouter'of react-router-dom library
+        2. Place all components needs to be set up path inside 'Routes' component,inside 'Routes' use 'Route' component to
+         set up path for component using its path and elemnet attribute.
+
+
+
+-------------------------------------------------------
+  MONOGODB
+-------------------------------------------------------------
+
+-database:is an organised collection of data to be stored permanently
+- monogoDB is a documenter database
+- it stores data in  type  of JSON format is called 'BSON'
+- values may included numbers,strings,boolean,arrays or even nested documents
+- MonogoDB can be installed in localy or hoisted in cloud
+
+------------------------------------------------------------------------------------------------------------
+            SQL                                                     NOSQL
+---------------------------------------------------------------------------------------------------------------
+-Relational Database                                                 -Document Database
+-Data is stored in table                                             -data stored in database
+-collections of rows and coloumns is "table"                         -collection of document is called "collection" 
+-uses a fixed schemes                                                -uses dynamic schemes
+-used in traditional business app                                    -used in big data and real time app       
+
+--------------------------------------------------------------------------------------------------------------------------
+-every document stored in monogoDB has a unique key which generated by monogoDB itself .it stored in "_id" key 
+ not value in string type as hexadecimal numbers.
+
+-while mongobo use commads:
+->show databases-shows all the databses in mongobo
+->use Bookstore-uses the database bookstore
+
+-CRUD Operstions in monogoDB
+    - find():To select data from a collection in MongoDB
+            ex:db.users.find()-db users find all the collection of documents
+    - findOne({}):To select only one document, we can use the findOne() method.
+            ex:db.users.findOne({email:"miller@gmail.com",password:" 444556"})   
+    -insertOne({})-to insert a single document
+        ex:db.users.insertOne({name:"riya",email:"riya123",password:"1111"})        
+    -insertMany([{}]):to insert many document
+       ex: db.users.insertMany([{name:"helen",email:"helen113",password:"111"},{name: 'Mike',
+        email: 'Mike@gmail.com',
+        password: '2222',}])
+    - countDocuments(): to get the count of documents 
+                ex:db.users.countDocuments()
+    - limit():to read and get the limited documents     
+            ex:db.users.find().limit(3)       
+    -sort({}):sorting if ascending set 1 ,decending set -1
+         ex:db.users.find().sort({name:1})-ascending
+           db.users.find().sort({name:-1})-decending
+    -skip():read documents skip number of documents 
+        ex:db.users.find().sort({name:-1}).skip(1)- read document then sort it and skip the first document
+    - To get all document oly specfic name and email use,first initilase empty object then the next object define which filed should requre
+            "db.users.find({},{name:1,email:1})"   -get name and eamil +id 
+            -to avoid id and get the name and email
+                "db.users.find({},{name:1,email:1,_id:0})"         
+    - updateOne()- to update single document
+          "  db.users.updateOne({name:"Max Miller"},{$set:{password:"max@123"}})"-update filed using a  key "$set",in first argument get the name and the second argument define the upadted value
+           get the success respond then call findone() method will show the updated data.
+           - if the flied is not there then add the flied and upadte it- should give {upsert:true}
+             " db.users.updateOne({name:"Leon"},{$set:{password:"max@123"}},{upsert:true})"
+    - updateMany()-   db.users.updateMany({uname:{$exists:true}},{$inc:{age:1}})
+    -deleteOne()-db.users.deleteOne({uname:'Mike'})
+    -deleteMany()-
+
+    - Quering Opertors:used to compare and refernce documents
+       -comparison :{filename:{Opertors:value}}
+            -$eq-value are equal
+            -$ne-not equal "db.users.find({email:{$ne:"helen113"}})"
+            -$gt
+            -$gte 
+            -$lt 
+            -$lte 
+            -$in
+        -logical
+            -  $and
+            -$or
+            -$not
+        -updation
+            -$set:set value for a filed
+            -$inc:used to incerment
+            -$rename:rename a filed
+            -$unset:to remove filed from document
+        -Evaluation
+            -$Regex:allow use of regular expression when evaluating filed value
+            -$text:perform text serach
+            -$where:uses to match js expression in document  
+        -Array
+            -$push: to all elements to an array
+            -$pop:remove last item from an array
+            -$pull: remove all elements where match the query
+        -Aggregiate:operations allows you to group,sort,perform calculations, analyze data, and much more.
+            -$lookup:
+                    syntax :
+                            db.collection_name.aggregate([
+                                        {
+                                            $lookup: {
+                                            from: "collection_nmae",
+                                            localField: "",
+                                            foreignField: "",
+                                            as: "",
+                                            },
+                                        }
+                                        ])
+                               ex:db.users.aggregate({$lookup:{from:"bookdetails",localField:"email",foreignField:"userId",as:"userBooks"}})         
+
+-mongobo Indexing:used to improve efficient and speed of data retrival.index is a data structure,db.collection.createIndex()
+
+
+Node js Back-end/server
+---------------------------
+-run time environment to run js code outside the browser + js libraries 
+-features
+     -Extreamly fast (v8)
+     -Asynchronous
+     -Single threaded with event loop
+     -Highly scalable
+     -open source
+
+-NodeJs global object
+      -it can be accessed anywhere from node js application without exporting and importing 
+       ex: console.log(),setTimeout()
+-Node js module system
+      -A file system is considered as module in node , to access data from one file it has to 
+       export from there and before using it another file it has to import 
+      -to import module : require()
+      -to export module : module.exports/exports
+      -node use common js module system
+      -react use ESM(ECMAScript) Module system
+
+-Built in modules inn js
+     -file system(fs):handling file related events.
+     -http: create web server
+     -https: create web server
+     -crypto : providing tools like hashing encryption etc.
+     -events : work with event emitter
+     -process : used to provide currently running process information in node js app
+
+-process 
+    -environment variable: used to hold confidential/ configuration information regarding the project
+         to access env through out the app use 'process.env.variable_name'
+   
+   -package
+    - npm:node package manager
+
+-back-end-concepts
+        -client-server architecure
+        -REST API
+
+
+-CORS(cross origin resourec sharing): its a browser securtiy feature that controls which websites are allowed  to access your backend/API
+
+-EXPRESS JS-FRAMEWORK OF NODE JS
+---------------------------------------------
+
+-used in client-server architecure as a webserver
+-steps to create an express server :
+        - create a server folder
+        - create package.json file  using the commad "npm init -y" (-y is used to avoid the questions)
+        - update package.json " script" value as  "start" :"node index.js" instead of test
+        - install libraries
+                        - express- npm i express
+                        - cors-   npm i cors
+                        - dotenv- npm i dotenv
+                        and check if libraries installed in package.json
+        - create .env file(to store environmental variable in project)
+        - create .gitignore file and add node_modules and .env
+        - create index.js file and then import .env module it does not want to resuse,import express and import cors put in a variable
+        - create express server instane in using express()
+        - use cors in server 
+        - use json parser  in express server
+        -set up project
+        - run server in that port
+        - install nodemon commad:"npm install -g nodemon" and call "nodemon" ,
+           Nodemon is a tool used in Node.js that automatically restarts the server whenever a file changes in your project.
+        - create a datbase in mongoboatlas
+        -
+
+-create route in express server     
+        -create a folder named router
+        - create router.js file  inside the folder
+        - import express library
+        - create an object of Router class of express
+        - import and use it your server
+- create a model to define schema for monogodb using mongoose
+        -create a folder for model:used to communicate between controller and db
+        - create js file
+                - import mongoose
+                - create object for mongoose schema class
+                - create model using schema
+                - export model
+    - create folder for middleWare
+            -create a file to add a middleWare function
+            - export middleWare functions
+            - use middleWare inside route
+
+-create "uploads" folder for storing client images in server folder
+-----------------------------------------------------------------------------------------------
+
+
+ - MONGOOSE: object data Model(ODM) for node js 
+        - install mongoose :"npm install mongoose"   
+        - create schema- structure of the document that we want to store in a collection
+            -create an object for schema class
+        -Model: a copy of collection in MongoDB
+                -create model use model() provided by mongoose
+
+-mvc model
+-MiddleWare-it is  a function that control request-response cycle.
+            -before resolving a request server can perform any task(authorization,data format changing,etc)using MiddleWare
+            -several types of middleWare
+                    -Application-level 
+                        -it is bound to the Express application using app.use(middleWare) or app.METHOd() functions.
+                    -Router-level middleware
+                        - similar to application specific middleWare but bound to an instance of express.Router().
+                          httpRequest('path',middleware,Handler callback)
+                    -Built-in 
+                        -express.json()-parse JSON request bodies
+                        -express.urlencoded()-parse url-encoded request bodies
+                        -express.status()-serve static files
+                        -express.Router()-create modular route handlers
+                    -Third-party middleware
+                        -cors()
+                    -Custom middleware
+                        - is a function with 3 argument.function_name(req,res,next){body}
+                            -req:request object
+                            -res:respond object
+                            -next():to pass control to the next function
+-Authentication & authorization
+    ---Authentication is the process of verifying the identity of the user or a system to ensure  they are who they claim to be.
+    ---authorization is the process of determining  and granting access right to an authenticated user or system.
+JSON WEBTOKEN (JWT)
+-----------------------------------
+-A json webtoken (jwt)is a source way to send information between client and server 
+-it is mainly used in web applications and APIs to verify user and prevent un-authorized access 
+-a JWT is a JSON data secured with a cryptographic signature 
+-JWT token structure : Header.Payload.signature
+-JWT Token works
+	-Client request for login 
+	-server sent JWT token o client along with the response 
+	-add jwt token with the further request from the client 
+	-server verify token before processing request 
+-Methods -
+	-sign(payload,secret) : used to generate token 
+	-verify(token,secret) : used to verify 
+    
+
+-reactoauth :"npm i @react-oauth/google"   
+-to decode:jwt decode "npm i jwt-decode"
+
+----------------------------------------------------------
+MULTER
+-----------------------------------------------------------------
+-MULTER - is a node.js middleWare for for handling multipart/form-data, which is primarily used for uploading files. 
+- install multer using -"npm i multer"
+- Multer adds a body object and a file or files object to the request object.
+- The body object contains the values of the text fields of the form
+- the file or files object contains the files uploaded via the form.
+- used to manage uploaded file storage and file type checking at server.
+
+-------------------------------------------------------------------------------
+Context API
+------------------------------------------------------------------
+-centralized way to share data across component without props drilling
+- steps
+    - create a component for sharing data
+    -wrap the app compoent inside the context 
+    - 
